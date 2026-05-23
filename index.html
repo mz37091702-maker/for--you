@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ffe6e6, #ffb3b3);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid #ff4d6d;
+            max-width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #4a4a4a;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+        }
+
+        #noBtn {
+            background-color: #7b7b7b;
+            color: white;
+            position: absolute;
+            left: 55%;
+            transition: all 0.2s ease;
+        }
+
+        .heart {
+            font-size: 3rem;
+            animation: beat 0.6s infinite alternate;
+            transform-origin: center;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+    <div class="heart">❤️</div>
+    <span style="font-size: 0.9rem; color: #ff4d6d; font-weight: bold; text-transform: uppercase; letter-spacing: 2px;">Developed By</span>
+    <h1 id="headline" style="margin-top: 5px;">Mohd Zainul</h1>
+    <p id="message">Do you want to go out on a date with me? 😊</p>
+            <button id="yesBtn" onclick="accepted()">Yes</button>
+            <button id="noBtn" onmouseover="flyAway()">No</button>
+        </div>
+    </div>
+
+    <script>
+        // No button ko bhagane wala function
+        function flyAway() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Screen ki width aur height ke mutabik random jagah dundhna
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+            
+            // Button ki position badal dena
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Jab user "Yes" par click karega
+        function accepted() {
+            document.getElementById('headline').innerHTML = "Yayyy! 🎉❤️";
+            document.getElementById('message').innerHTML = "I knew it! Clear your schedule, it's a date! See you soon. 🥰";
+            
+            // No button ko screen se gayab kar dena
+            document.getElementById('noBtn').style.display = 'none';
+            // Heart animation ko aur fast kar dena
+            document.querySelector('.heart').style.animationDuration = '0.3s';
+        }
+    </script>
+
+</body>
+</html>
